@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Roydon Rebello | Cyber Security Analyst</title>
+  <meta name="description" content="Roydon Florian Rebello: Cyber Security Analyst specialising in VAPT of web applications, APIs, Android apps and networks. CRTA certified." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Turn on the window manager styles only when JavaScript runs; without JS the page scrolls normally -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Loader: boot log -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="boot">
+      <p><span class="ok">[  OK  ]</span> Started Network Manager.</p>
+      <p><span class="ok">[  OK  ]</span> Reached target Security Tools.</p>
+      <p><span class="ok">[  OK  ]</span> Started Portfolio of Roydon Rebello.</p>
+      <p class="dim">Starting desktop session for roydon...</p>
+      <div class="progress"><span></span></div>
+    </div>
+  </div>
+  <main class="desktop" id="desktop">
+    <!-- Wallpaper: simulated cyber-attack map (random demo data, not real attacks) -->
+    <canvas class="threat-map" id="threatMap" aria-hidden="true"></canvas>
+    <div class="threat-feed" id="threatFeed" aria-hidden="true">
+      <div class="tf-head"><span class="tf-live"></span>Cyber threat map <span class="tf-sim">SIMULATED</span></div>
+      <div class="tf-count"><b id="tfCount">0</b> attacks visualised</div>
+      <ul class="tf-list" id="tfList"></ul>
+      <div class="tf-legend" id="tfLegend"></div>
+    </div>
+    <!-- Desktop icons: each opens a window -->
+    <nav class="icons" aria-label="Desktop">
+      <a href="#intro"><span class="ico ico-term"></span>Terminal</a>
+      <a href="#about"><span class="ico ico-doc"></span>About Me</a>
+      <a href="#experience"><span class="ico ico-folder"></span>Experience</a>
+      <a href="#skills"><span class="ico ico-tools"></span>My Tools</a>
+      <a href="#education"><span class="ico ico-award"></span>Credentials</a>
+      <a href="#contact"><span class="ico ico-mail"></span>Contact</a>
+    </nav>
+
+    <!-- ============ Window: Intro (terminal) ============ -->
+    <section id="intro" class="win window term-win" data-title="roydon@kali: ~" data-icon="term" aria-label="Introduction">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm term"></span>roydon@kali: ~</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-menu" aria-hidden="true"><span>File</span><span>Actions</span><span>Edit</span><span>View</span><span>Help</span></div>
+      <div class="win-body term">
+        <p class="prompt"><span class="pl">┌──(</span><span class="pu">roydon㉿kali</span><span class="pl">)-[</span><span class="pp">~</span><span class="pl">]</span><br /><span class="pl">└─</span><span class="pd">$</span> whoami</p>
+        <h1 class="big-title">Hack it. Report it.<br /><span>Secure it.</span></h1>
+        <p class="intro">
+          Hi, I'm <b>Roydon Rebello</b>, Cyber Security Analyst at <b>Astra CyberTech</b>.
+          I find the bugs in web apps, APIs, Android apps and networks before the bad guys do,
+          then help teams fix them.
+        </p>
+
+        <p class="prompt"><span class="pl">┌──(</span><span class="pu">roydon㉿kali</span><span class="pl">)-[</span><span class="pp">~</span><span class="pl">]</span><br /><span class="pl">└─</span><span class="pd">$</span> cat profile.txt</p>
+        <fieldset class="props">
+          <legend>profile.txt</legend>
+          <dl>
+            <dt>class</dt><dd>VAPT Analyst</dd>
+            <dt>certified</dt><dd>CRTA (Certified Red Team Analyst)</dd>
+            <dt>domains</dt><dd>Web · API · Mobile · Network</dd>
+            <dt>standards</dt><dd>OWASP Top 10 · API Top 10 · MASVS</dd>
+          </dl>
+        </fieldset>
+
+        <p class="prompt"><span class="pl">┌──(</span><span class="pu">roydon㉿kali</span><span class="pl">)-[</span><span class="pp">~</span><span class="pl">]</span><br /><span class="pl">└─</span><span class="pd">$</span> ls ~/links</p>
+        <div class="win-actions">
+          <a href="#experience" class="b95 b95-default">experience/</a>
+          <a href="#contact" class="b95">contact.sh</a>
+          <a href="https://github.com/roydonrebello" target="_blank" rel="noopener" class="b95">github ↗</a>
+          <a href="https://linkedin.com/in/roydon-rebello" target="_blank" rel="noopener" class="b95">linkedin ↗</a>
+        </div>
+
+        <p class="term-hint">Type <button type="button" class="cmd-chip" data-cmd="help">help</button> to see what you can run. Try <button type="button" class="cmd-chip" data-cmd="experience">experience</button>, <button type="button" class="cmd-chip" data-cmd="skills">skills</button> or <button type="button" class="cmd-chip" data-cmd="neofetch">neofetch</button>.</p>
+
+        <!-- Interactive shell: output + input line -->
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <form class="term-line" id="termForm" autocomplete="off">
+          <span class="prompt-1"><span class="pl">┌──(</span><span class="pu">roydon㉿kali</span><span class="pl">)-[</span><span class="pp" id="termCwd">~</span><span class="pl">]</span></span>
+          <span class="prompt-2"><span class="pl">└─</span><span class="pd">$</span>
+            <input id="termIn" type="text" aria-label="Terminal command" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" />
+          </span>
+        </form>      </div>
+    </section>
+    <!-- ============ Window: About ============ -->
+    <section id="about" class="win window" data-title="about_me.txt" data-icon="doc" aria-label="About">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm doc"></span>about_me.txt</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-body">
+        <h2>Security testing that ends in <mark>fixes</mark>, not just findings.</h2>
+        <p class="lead">
+          I'm a Cyber Security Analyst at <b>Astra CyberTech</b>. My testing is manual and follows the
+          OWASP Top 10, OWASP API Security Top 10 and OWASP MASVS. I write clear, CVSS-rated reports with
+          proof-of-concept evidence, and I work with developers through retesting until each finding is closed.
+        </p>
+        <div class="services">
+          <article class="panel">
+            <span class="badge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm2 3v11h14V8H5Zm4.3 4.3 1.4 1.4L8.4 16l2.3 2.3-1.4 1.4L5.6 16l3.7-3.7Zm5.4 0 3.7 3.7-3.7 3.7-1.4-1.4 2.3-2.3-2.3-2.3 1.4-1.4Z"/></svg></span>
+            <h3>Web Application VAPT</h3>
+            <p>Business logic, auth flaws, IDOR, SQLi, XSS, SSRF, CSRF and session management.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h2v2H7a1 1 0 0 0-1 1v3a2 2 0 0 1-1 1.7A2 2 0 0 1 6 14v3a1 1 0 0 0 1 1h2v2H7a3 3 0 0 1-3-3v-3H3v-2h1V7a3 3 0 0 1 3-3Zm10 0a3 3 0 0 1 3 3v3h1v2h-1v3a3 3 0 0 1-3 3h-2v-2h2a1 1 0 0 0 1-1v-3a2 2 0 0 1 1-1.7A2 2 0 0 1 18 10V7a1 1 0 0 0-1-1h-2V4h2Z"/></svg></span>
+            <h3>API Security</h3>
+            <p>REST API testing for BOLA/IDOR, broken auth, data exposure and access control.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v16h10V4H7Zm5 13a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg></span>
+            <h3>Android App Security</h3>
+            <p>Static &amp; dynamic analysis, SSL pinning and root detection bypass, secrets and storage.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 1 1 5.8V11h5a2 2 0 0 1 2 2v3.2a3 3 0 1 1-2 0V13h-5v3.2a3 3 0 1 1-2 0V13H6v3.2a3 3 0 1 1-2 0V13a2 2 0 0 1 2-2h5V7.8A3 3 0 0 1 12 2Z"/></svg></span>
+            <h3>Network &amp; Red Team</h3>
+            <p>Network VAPT, enumeration, exploitation, Active Directory attacks and privilege escalation.</p>
+          </article>
+        </div>
+      </div>
+      <div class="win-status"><span>4 services</span><span>Manual testing · OWASP aligned</span></div>
+    </section>
+
+    <!-- ============ Window: Experience ============ -->
+    <section id="experience" class="win window" data-title="~/experience" data-icon="folder" aria-label="Experience">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm folder"></span>~/experience</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-body">
+        <h2>Where I've worked.</h2>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="co">AC</span>Cyber Security Analyst</h3>
+            <span class="when sunken">Nov 2025 – <b>Present</b></span>
+          </div>
+          <p class="org">Astra CyberTech</p>
+          <ul>
+            <li>End-to-end VAPT of client web apps, REST APIs and Android apps using OWASP Top 10, API Top 10 and MASVS/MASTG.</li>
+            <li>Android static and dynamic analysis with JADX, MobSF, Frida, Objection and ADB, including SSL pinning and root detection bypass.</li>
+            <li>Find and validate business logic flaws, broken auth, IDOR, injection and misconfigurations across staging and production.</li>
+            <li>Client-ready reports with CVSS ratings, PoC evidence and remediation; retest fixes with dev teams until closure.</li>
+            <li>Built reusable Frida scripts and testing checklists that standardise mobile assessments and cut turnaround time.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="co">AC</span>Offensive Security Intern</h3>
+            <span class="when sunken">May 2025 – Oct 2025</span>
+          </div>
+          <p class="org">Astra CyberTech · VAPT &amp; Application Security</p>
+          <ul>
+            <li>Web, API and Android penetration tests on live client projects under senior analyst guidance.</li>
+            <li>Detailed PoC reports with remediation guidance; validated fixes and retested patches with dev and security teams.</li>
+            <li>Automated parts of the workflow with Burp Suite extensions and MobSF to reduce manual effort.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="co">PES</span>Research Intern (5G Technology)</h3>
+            <span class="when sunken">Jan 2025 – May 2025</span>
+          </div>
+          <p class="org">ISFCR &amp; IoT, PES University</p>
+          <ul>
+            <li>Researched Network Digital Twin (NDT) architecture for 5G networks: real-time simulation and predictive modelling.</li>
+            <li>Explored NDT use cases in network optimisation, fault prediction and resource allocation.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="win-status"><span>3 object(s)</span><span>Nov 2025 – Present: current role</span></div>
+    </section>
+
+    <!-- ============ Window: Skills ============ -->
+    <section id="skills" class="win window" data-title="~/tools" data-icon="wrench" aria-label="Skills">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm wrench"></span>~/tools</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-body">
+        <h2>My toolkit.</h2>
+        <div class="ticker-inner" aria-hidden="true"><div class="track" id="track"></div></div>
+        <div class="tools" id="tools"></div>
+        <div class="skillsets">
+          <fieldset class="props">
+            <legend>Application security</legend>
+            <div class="tags">
+              <span>Web App VAPT</span><span>REST API Testing</span><span>Business Logic</span><span>AuthN / AuthZ</span>
+              <span>IDOR / BOLA</span><span>SQL Injection</span><span>XSS</span><span>SSRF</span><span>CSRF</span><span>Session Management</span>
+            </div>
+          </fieldset>
+          <fieldset class="props">
+            <legend>Mobile security</legend>
+            <div class="tags">
+              <span>Static Analysis</span><span>Dynamic Analysis</span><span>SSL Pinning Bypass</span><span>Root Detection Bypass</span>
+              <span>Insecure Storage</span><span>Hardcoded Secrets</span><span>WebView Review</span><span>Crypto Review</span>
+            </div>
+          </fieldset>
+          <fieldset class="props">
+            <legend>Network &amp; red team</legend>
+            <div class="tags">
+              <span>Network VAPT</span><span>Port Scanning</span><span>Enumeration</span><span>Service Exploitation</span>
+              <span>AD Enumeration</span><span>Privilege Escalation</span>
+            </div>
+          </fieldset>
+          <fieldset class="props">
+            <legend>Standards</legend>
+            <div class="tags">
+              <span>OWASP Top 10</span><span>OWASP API Top 10</span><span>OWASP MASVS</span><span>OWASP MASTG</span><span>CVSS v3.1</span>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="win-status"><span>14 tools installed</span><span>All systems operational</span></div>
+    </section>
+
+    <!-- ============ Window: Credentials ============ -->
+    <section id="education" class="win window" data-title="~/credentials" data-icon="award" aria-label="Credentials">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm award"></span>~/credentials</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-body">
+        <h2>Certification &amp; education.</h2>
+        <div class="creds">
+          <article class="certificate">
+            <span class="seal" aria-hidden="true">★</span>
+            <p class="cert-label">Certificate</p>
+            <h3>CRTA</h3>
+            <p class="org">Certified Red Team Analyst · CyberWarFare Labs</p>
+            <p>Red team operations, Active Directory enumeration and exploitation, and privilege escalation.</p>
+          </article>
+          <article class="panel edu">
+            <span class="when sunken">2023 – 2025</span>
+            <h3>MCA</h3>
+            <p class="org">PES University, Bengaluru</p>
+            <p class="score">CGPA <b>8.4</b></p>
+          </article>
+          <article class="panel edu">
+            <span class="when sunken">2020 – 2023</span>
+            <h3>BCA</h3>
+            <p class="org">St Aloysius College, Mangaluru</p>
+            <p class="score">CGPA <b>8.25</b></p>
+          </article>
+        </div>
+      </div>
+      <div class="win-status"><span>3 records</span><span>Verified</span></div>
+    </section>
+
+    <!-- ============ Window: Contact ============ -->
+    <section id="contact" class="win window contact" data-title="contact.sh" data-icon="mail" aria-label="Contact">
+      <div class="win-bar">
+        <span class="win-title"><span class="ico-sm mail"></span>contact.sh</span>
+        <span class="win-ctrls"><button class="wc" data-act="min" aria-label="Minimize">_</button><button class="wc" data-act="max" aria-label="Maximize">□</button><button class="wc" data-act="close" aria-label="Close">×</button></span>
+      </div>
+      <div class="win-body">
+        <div class="contact-row">
+          <span class="info-ico" aria-hidden="true">i</span>
+          <div>
+            <h2>Let's make your app <mark>harder to hack.</mark></h2>
+            <p class="lead">Open to security engagements, collaborations and new opportunities.</p>
+            <label class="field">To:
+              <a href="mailto:roydonrebello@gmail.com" class="sunken input">roydonrebello@gmail.com</a>
+            </label>
+            <div class="win-actions">
+              <a href="mailto:roydonrebello@gmail.com" class="b95 b95-default">Send</a>
+              <a href="https://linkedin.com/in/roydon-rebello" target="_blank" rel="noopener" class="b95">LinkedIn</a>
+              <a href="https://github.com/roydonrebello" target="_blank" rel="noopener" class="b95">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Start menu -->
+  <div class="start-menu win" id="startMenu" hidden>
+    <div class="start-side"><span class="avatar-sm">RR</span><span><b>roydon</b><small>Cyber Security Analyst</small></span></div>
+    <ul class="start-list">
+      <li><a href="#intro"><span class="ico-sm term"></span>Terminal</a></li>
+      <li><a href="#about"><span class="ico-sm doc"></span>About Me</a></li>
+      <li><a href="#experience"><span class="ico-sm folder"></span>Experience</a></li>
+      <li><a href="#skills"><span class="ico-sm wrench"></span>My Tools</a></li>
+      <li><a href="#education"><span class="ico-sm award"></span>Credentials</a></li>
+      <li class="sep"></li>
+      <li><a href="#contact"><span class="ico-sm mail"></span>Contact</a></li>
+      <li><a href="https://linkedin.com/in/roydon-rebello" target="_blank" rel="noopener"><span class="ico-sm"></span>LinkedIn ↗</a></li>
+      <li><a href="https://github.com/roydonrebello" target="_blank" rel="noopener"><span class="ico-sm"></span>GitHub ↗</a></li>
+    </ul>
+  </div>
+
+  <!-- Phone dock: quick switch between windows (shown on small screens only) -->
+  <nav class="dock" aria-label="Sections">
+    <a href="#intro" data-win="intro"><span class="ico-sm term"></span>Home</a>
+    <a href="#about" data-win="about"><span class="ico-sm doc"></span>About</a>
+    <a href="#experience" data-win="experience"><span class="ico-sm folder"></span>Work</a>
+    <a href="#skills" data-win="skills"><span class="ico-sm wrench"></span>Tools</a>
+    <a href="#education" data-win="education"><span class="ico-sm award"></span>Certs</a>
+    <a href="#contact" data-win="contact"><span class="ico-sm mail"></span>Contact</a>
+  </nav>
+
+  <!-- Taskbar -->  <footer class="taskbar">
+    <button class="start-btn" id="startBtn" aria-haspopup="true" aria-expanded="false" aria-label="Applications"><img class="flag" src="favicon.svg" alt="" /></button>
+    <span class="workspaces" aria-hidden="true"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span>
+    <div class="tasks" id="tasks"></div>
+    <span class="tray"><span class="hide-sm">© <span id="year"></span> Roydon Rebello · </span><span id="clock">12:00 PM</span></span>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script src="threatmap.js" defer></script>
+</body>
+</html>
